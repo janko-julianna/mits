@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "username": "demo1",
+    "passwordHash": "$2a$10$VaHLtoS8ooOyHoT5Ou5ouuceO8DFu1DBc3zVq3njTbmifgjGoM4yi",
+    "createdAt": "2025-12-11T11:15:30.935Z"
+  },
+  {
+    "id": 2,
+    "username": "demo2",
+    "passwordHash": "$2a$10$oFfbnEfEEKH2HDqhefurC.Zh58ksFqg4Jl6D88kTAp2bTYV06k2wG",
+    "createdAt": "2025-12-11T11:15:31.000Z"
+  }
+]

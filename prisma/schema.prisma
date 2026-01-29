@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  // Connection URLs are no longer allowed in schema.prisma (Prisma 7+).
+  // Move database connection URLs for Migrate to prisma.config.ts and
+  // pass an `adapter` (for a direct DB connection) or `accelerateUrl` (for Accelerate)
+  // to the PrismaClient constructor. See:
+  // https://pris.ly/d/config-datasource
+  // https://pris.ly/d/prisma7-client-config
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  username     String      @unique
+  passwordHash String
+  createdAt    DateTime    @default(now())
+  workspaces   Workspace[]
+}
+
+model Workspace {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String?
+  user        User       @relation(fields: [userId], references: [id])
+  userId      Int
+  apiTokens   ApiToken[]
+  usages      Usage[]
+  billingQuota BillingQuota?
+
+  @@unique([userId, title])
+}
+
+model ApiToken {
+  id         Int       @id @default(autoincrement())
+  name       String
+  tokenHash  String
+  createdAt  DateTime  @default(now())
+  revokedAt  DateTime?
+  workspace  Workspace @relation(fields: [workspaceId], references: [id])
+  workspaceId Int
+  usages     Usage[]
+}
+
+model Service {
+  id         Int      @id @default(autoincrement())
+  name       String   @unique
+  costPerMs  Decimal
+  usages     Usage[]
+}
+
+model Usage {
+  id         Int      @id @default(autoincrement())
+  apiToken   ApiToken @relation(fields: [apiTokenId], references: [id])
+  apiTokenId Int
+  service    Service  @relation(fields: [serviceId], references: [id])
+  serviceId  Int
+  workspace  Workspace @relation(fields: [workspaceId], references: [id])
+  workspaceId Int
+  durationMs Int
+  startedAt  DateTime
+}
+
+model BillingQuota {
+  id          Int       @id @default(autoincrement())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  workspaceId Int       @unique
+  limitDollars Decimal
+}

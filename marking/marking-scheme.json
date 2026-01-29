@@ -1,0 +1,403 @@
+{
+  "totalMark": 23,
+  "wsosSections": {
+    "1": "Work organization and self-management",
+    "2": "Communication and interpersonal skills",
+    "3": "Design Implementation",
+    "4": "Front-End Development",
+    "5": "Back-End Development"
+  },
+  "subCriterions": [
+    {
+      "name": "Database design",
+      "aspects": [
+        {
+          "type": "judgement",
+          "description": "The database is normalized",
+          "maxMark": 1,
+          "wsosSection": 5,
+          "judgementScoreDescription": [
+            "The database is not normalized at all",
+            "Some tables are normalized, but there are more than two violations (over all tables)",
+            "Most tables are normalized until the third normal form with max 2 exceptions (over all tables)",
+            "The whole database is normalized until the third normal form"
+          ]
+        },
+        {
+          "type": "measurement",
+          "description": "All data of the provided CSV file is imported",
+          "maxMark": 1,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Website design",
+      "aspects": [
+        {
+          "type": "judgement",
+          "description": "A basic website design is applied",
+          "maxMark": 2,
+          "wsosSection": 3,
+          "judgementScoreDescription": [
+            "No styling applied at all",
+            "Almost no styling is applied or not all content is readable (overlapping or truncated)",
+            "Basic styling is applied and the content is readable (no overlapping/truncated elements), but some elements have the default browser styling",
+            "Basic styling is applied and there are no elements that have the default browser styling and the content is readable (no overlapping/truncated elements)"
+          ]
+        },
+        {
+          "type": "judgement",
+          "description": "Bills are well structured and clear",
+          "maxMark": 1,
+          "wsosSection": 3,
+          "judgementScoreDescription": [
+            "Bills are not implemented or not styled",
+            "Basic styling is applied to bills",
+            "Bills have a good syling overall and are well structured, but not everything is clearly displayed or customers might have questions what some parts mean",
+            "Bills have a good syling overall and are well structured, everything is clear to customers"
+          ]
+        },
+        {
+          "type": "judgement",
+          "description": "Website structure",
+          "maxMark": 1,
+          "wsosSection": 3,
+          "judgementScoreDescription": [
+            "All pages feel empty or overloaded",
+            "Multiple pages feel empty or overloaded",
+            "One page feels empty or overloaded",
+            "No page feels empty or overloaded"
+          ]
+        },
+        {
+          "type": "judgement",
+          "description": "Displaying of information/data",
+          "maxMark": 1,
+          "wsosSection": 3,
+          "judgementScoreDescription": [
+            "Information is displayed in a poor way or it is not clear in many places what the information is about",
+            "Information is displayed well on all except two pages, besides those two pages it is always clear what they are about and to what they belong",
+            "Information is displayed well on all except one page, besides that page it is always clear what they are about and to what they belong",
+            "Information is displayed very well on all pages, it is always clear what they are about and to what they belong"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "aspects": [
+        {
+          "type": "measurement",
+          "description": "If the user is not logged in, no page can be accessed",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "Login with the demo accounts is possible",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "Username: demo1, Password: skills2023d1\r\nUsername: demo2, Password: skills2023d2",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "Login with invalid credentials not possible",
+          "maxMark": 0.25,
+          "wsosSection": 5,
+          "extraDescription": "An error message is displyed, but it is the same if the username does not exist or the password is wrong to not give out too much information to attackers",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "Password is stored in secure way",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "Not in plaintext, at least hashed, not reproducible from hash",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "User is redirected to the list of workspaces after login",
+          "maxMark": 0.25,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workspaces",
+      "aspects": [
+        {
+          "type": "measurement",
+          "description": "Workspace can be created with a title and description",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "Workspace attributes are validated during creation",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "Title is required, unique within the account, and max 100 characters, desciption can be empty and can have any length when provided",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "Workspace can be edited (both the title and description)",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "The same validation is applied as when creating a workspace.",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "Only workspaces belonging to the user can be edited",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "Try to edit a workspace that belongs to a different user by manipulating the ID of the workspace in the URL or when submitting the form",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "The list of workspaces lists all workspace that belong to that user with each a title and description",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "Description does only have to be displayed if one is set for a workspace. 0 Points if workspaces of other users are listed.",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        }
+      ]
+    },
+    {
+      "name": "API Tokens",
+      "aspects": [
+        {
+          "type": "measurement",
+          "description": "API Token can be generated with a name",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "No other attribute can be specified",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "API Token attributes are validated during creation",
+          "maxMark": 0.25,
+          "wsosSection": 5,
+          "extraDescription": "Name is required and max 100 characters",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "After creation, a random token of at least 40 characters is shown",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "The randomly created token is not visible anymore in any place after it was shown once during creation",
+          "maxMark": 0.25,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "All tokens of a workspace are listed",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "Only tokens that are created in that specific namespace should be listed",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "The token list shows the following information per token: Name, creation date, if the token is revoked, the date when the token was revoked (if it is revoked)",
+          "maxMark": 0.75,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "An active token can be revoked",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "The revocation state & date are updated in the list afterwards, and it's not possible to revoke the same token multiple times",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing Quota",
+      "aspects": [
+        {
+          "type": "measurement",
+          "description": "A billing quota can be set for a workspace",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "A billing quota has only one attribute: limit in dollars",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "A billing quota can be removed from a workspace",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "Only if the workspace had a billing quota set",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "If a workspace has no quota, the current costs of the current calendar month are visible somewhere (but not a quota/limit)",
+          "maxMark": 1,
+          "wsosSection": 5,
+          "extraDescription": "Costs are dynamically calculated per workspace",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "If a workspace has a quota, the quota/limit and current costs of the current calendar month are visible somewhere. The remaining days in the current billing cycle are also shown.",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "Costs are dynamically calculated per workspace",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bills",
+      "aspects": [
+        {
+          "type": "measurement",
+          "description": "A bill can be accessed for each passed calendar month",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "There should not be a bill for the current calendar month",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "The bill contains the usage of each API and each API Token in seconds and the calculated price in dollars",
+          "maxMark": 1,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "The bill contains the cost of each API per second (static value)",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "If a token did not access an API, that API should not be listed and if a token was not used at all, that token should not be listed",
+          "maxMark": 0.25,
+          "wsosSection": 5,
+          "extraDescription": "Meaning there should not be a 0 value",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "The calculated costs of the August 2023 bill of the demo1 user is correct",
+          "maxMark": 1,
+          "wsosSection": 5,
+          "extraDescription": "Compare it with the costs from the provided bill example (total 4.31$). There should not be any static value, meaning it has to display other values when another month/user is selected.",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Organization",
+      "aspects": [
+        {
+          "type": "measurement",
+          "description": "The main content is server-side rendered",
+          "maxMark": 1,
+          "wsosSection": 5,
+          "extraDescription": "It is allowed to use client-side frameworks for interactive elements (such as dropdowns), but the main content should be server-side rendered and therefore also work when Javascript is disabled.",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "Cross site scripting is not possible",
+          "maxMark": 1,
+          "wsosSection": 5,
+          "extraDescription": "Inserting HTML elements in forms should not render them. Example: set '<a href=\"https://google.com\">title</a>' as a title of a workspace. It should be displayed exactly this way and not as a link. Same applies to <script> tags, but modern browsers are smart enough to detect script tag injection so it is easier to test with other tags (such as <a>).",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        },
+        {
+          "type": "measurement",
+          "description": "SQL Injection is not possible",
+          "maxMark": 0.5,
+          "wsosSection": 5,
+          "extraDescription": "All queries either use methods provided by an ORM or prepared statements. There are no queries where parameters are manually concatenated.",
+          "calculation": {
+            "type": "pass-or-fail"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "name": "Service #1",
+    "costPerMs": 0.0015
+  },
+  {
+    "id": 2,
+    "name": "Service #2",
+    "costPerMs": 0.005
+  }
+]

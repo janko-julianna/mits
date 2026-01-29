@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "production",
+    "tokenHash": "$2a$10$pSxPZStaCzaKw30vCe8RGOk4mXEwbogp1TSR3Mfwj4I9KL5mmg3Vy",
+    "createdAt": "2025-12-11T11:15:31.073Z",
+    "revokedAt": null,
+    "workspaceId": 1
+  },
+  {
+    "id": 2,
+    "name": "development",
+    "tokenHash": "$2a$10$Amr7QYtcywHM2FDf5C8fReZKzLdUdrKmNkvQ2xlnlHReDBsMEcDj.",
+    "createdAt": "2025-12-11T11:15:31.664Z",
+    "revokedAt": null,
+    "workspaceId": 1
+  }
+]
