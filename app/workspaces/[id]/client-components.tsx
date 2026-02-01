@@ -25,19 +25,20 @@ export function CreateTokenForm({ workspaceId }: { workspaceId: number }) {
 
   return (
     <div>
-      <form className="mb-2 flex gap-2" onSubmit={submit}>
+      <form className="mb-3 flex gap-2" onSubmit={submit}>
         <input
-          className="border p-2"
+          className="flex-1 rounded-md border border-gray-300 p-2 text-gray-900 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           placeholder="Token name"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <button className="rounded bg-blue-600 px-3 py-1 text-white">Create</button>
+        <button className="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">Create</button>
       </form>
-      {error && <div className="text-red-600">{error}</div>}
+      {error && <div className="mb-2 rounded-md bg-red-50 p-2 text-sm text-red-800">{error}</div>}
       {createdToken && (
-        <div className="rounded border bg-gray-50 p-2">
-          New token (copy now, shown only once): <code className="break-all">{createdToken}</code>
+        <div className="rounded-lg border border-green-300 bg-green-50 p-3">
+          <div className="mb-1 text-sm font-medium text-green-900">New token (copy now, shown only once):</div>
+          <code className="block break-all rounded bg-white p-2 text-sm text-gray-900">{createdToken}</code>
         </div>
       )}
     </div>
@@ -56,10 +57,10 @@ export function RevokeButton({ workspaceId, tokenId }: { workspaceId: number; to
     if (res.ok) setOk(true);
     setLoading(false);
   }
-  if (ok) return <div className="text-red-600">Revoked</div>;
+  if (ok) return <div className="font-medium text-red-700">Revoked</div>;
   return (
     <button
-      className="rounded bg-red-600 px-3 py-1 text-white"
+      className="rounded-md bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700 disabled:bg-gray-400"
       disabled={loading}
       onClick={doRevoke}
     >
@@ -86,13 +87,16 @@ export function SetQuotaForm({ workspaceId }: { workspaceId: number }) {
   return (
     <form className="flex gap-2" onSubmit={submit}>
       <input
-        className="border p-2"
+        className="w-32 rounded-md border border-gray-300 p-2 text-gray-900 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
         type="number"
+        step="0.01"
+        min="0"
+        placeholder="0.00"
         value={limit}
         onChange={(e) => setLimit(Number(e.target.value))}
       />
-      <button className="rounded bg-blue-600 px-3 py-1 text-white">Set quota</button>
-      {error && <div className="ml-2 text-red-600">{error}</div>}
+      <button className="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">Set quota</button>
+      {error && <div className="ml-2 flex items-center text-sm text-red-700">{error}</div>}
     </form>
   );
 }
@@ -104,7 +108,7 @@ export function RemoveQuotaButton({ workspaceId }: { workspaceId: number }) {
     window.location.reload();
   }
   return (
-    <button className="mt-2 rounded bg-red-600 px-3 py-1 text-white" onClick={remove}>
+    <button className="mt-3 rounded-md bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700" onClick={remove}>
       Remove quota
     </button>
   );

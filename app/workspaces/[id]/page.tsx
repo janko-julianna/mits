@@ -6,6 +6,7 @@ import {
   RevokeButton,
   SetQuotaForm,
 } from "./client-components";
+import { EditWorkspaceForm } from "../../workspaces/client-components";
 
 function dbPath() {
   return process.env.DATABASE_URL
@@ -32,7 +33,8 @@ type BillEntry = {
 
 export default async function WorkspacePage({ params }: { params: { id: string } }) {
   const user = await requireUser();
-  const wid = parseInt(params.id, 10);
+  const { id } = await params;
+  const wid = parseInt(id, 10);
   const db = new Database(dbPath(), { readonly: true });
 
   const ws = db
@@ -64,6 +66,9 @@ export default async function WorkspacePage({ params }: { params: { id: string }
     .get(wid, ym);
   const currentCost = costRow?.totalCost ? Number(costRow.totalCost) : 0;
 
+  // Check if quota exceeded
+  const quotaExceeded = quota && currentCost >= Number(quota.limitDollars);
+
   // Bills grouped by month, per token and service
   const rows = db
     .prepare(
@@ -71,11 +76,11 @@ export default async function WorkspacePage({ params }: { params: { id: string }
        FROM "Usage" u
        JOIN "ApiToken" at ON at.id = u.apiTokenId
        JOIN "Service" s ON s.id = u.serviceId
-       WHERE u.workspaceId = ?
+       WHERE u.workspaceId = ? AND strftime('%Y-%m', u.startedAt) < ?
        GROUP BY ym, tokenId, serviceName
        ORDER BY ym DESC`,
     )
-    .all(wid) as Array<{
+    .all(wid, ym) as Array<{
     ym: string;
     tokenId: number;
     tokenName: string;
@@ -103,26 +108,35 @@ export default async function WorkspacePage({ params }: { params: { id: string }
   db.close();
 
   return (
-    <div className="p-6">
-      <h1 className="mb-4 text-2xl">Workspace: {ws.title}</h1>
-      <div className="mb-6">{ws.description}</div>
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="mb-6 flex items-start justify-between">
+        <div>
+          <h1 className="mb-2 text-3xl font-bold text-gray-900">Workspace: {ws.title}</h1>
+          <div className="text-gray-700">{ws.description || "No description"}</div>
+        </div>
+        <EditWorkspaceForm
+          workspaceId={wid}
+          initialTitle={ws.title}
+          initialDescription={ws.description}
+        />
+      </div>
 
-      <section className="mb-6">
-        <h2 className="mb-2 text-xl">API Tokens</h2>
-        <div className="mb-3">
+      <section className="mb-6 rounded-lg bg-white p-6 shadow-md">
+        <h2 className="mb-4 text-xl font-semibold text-gray-900">API Tokens</h2>
+        <div className="mb-4">
           <CreateTokenForm workspaceId={wid} />
         </div>
         <ul>
           {tokens.map((t: TokenRow) => (
-            <li key={t.id} className="mb-2 rounded border bg-white p-3">
+            <li key={t.id} className="mb-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
               <div className="flex justify-between">
                 <div>
-                  <div className="font-semibold">{t.name}</div>
-                  <div className="text-sm text-gray-600">
+                  <div className="font-semibold text-gray-900">{t.name}</div>
+                  <div className="text-sm text-gray-700">
                     Created: {new Date(t.createdAt).toLocaleString()}
                   </div>
                   {t.revokedAt && (
-                    <div className="text-sm text-red-600">
+                    <div className="text-sm font-medium text-red-700">
                       Revoked: {new Date(t.revokedAt).toLocaleString()}
                     </div>
                   )}
@@ -134,55 +148,62 @@ export default async function WorkspacePage({ params }: { params: { id: string }
         </ul>
       </section>
 
-      <section className="mb-6">
-        <h2 className="mb-2 text-xl">Billing Quota</h2>
+      <section className="mb-6 rounded-lg bg-white p-6 shadow-md">
+        <h2 className="mb-4 text-xl font-semibold text-gray-900">Billing Quota</h2>
+        {quotaExceeded && (
+          <div className="mb-4 rounded-lg border border-red-600 bg-red-50 p-4 text-red-900">
+            <strong className="font-bold">⚠️ Quota Exceeded!</strong> API usage is blocked until next billing cycle.
+          </div>
+        )}
         <div className="mb-2">
           {quota ? (
-            <div>
-              <div>Limit: ${Number(quota.limitDollars).toFixed(2)}</div>
-              <div>Current month cost: ${currentCost.toFixed(2)}</div>
-              <div>Remaining days: {daysRemainingInMonth()}</div>
+            <div className="space-y-2">
+              <div className="text-gray-900">Limit: <span className="font-semibold">${Number(quota.limitDollars).toFixed(2)}</span></div>
+              <div className={quotaExceeded ? "font-bold text-red-700" : "text-gray-900"}>
+                Current month cost: <span className="font-semibold">${currentCost.toFixed(2)}</span>
+              </div>
+              <div className="text-gray-700">Remaining days: <span className="font-semibold">{daysRemainingInMonth()}</span></div>
               <RemoveQuotaButton workspaceId={wid} />
             </div>
           ) : (
             <div>
-              <div>No quota set. Current month cost: ${currentCost.toFixed(2)}</div>
+              <div className="mb-3 text-gray-900">No quota set. Current month cost: <span className="font-semibold">${currentCost.toFixed(2)}</span></div>
               <SetQuotaForm workspaceId={wid} />
             </div>
           )}
         </div>
       </section>
 
-      <section>
-        <h2 className="mb-2 text-xl">Bills</h2>
-        {Object.keys(billsMap).length === 0 && <div>No usage/bills available yet.</div>}
+      <section className="rounded-lg bg-white p-6 shadow-md">
+        <h2 className="mb-4 text-xl font-semibold text-gray-900">Bills</h2>
+        {Object.keys(billsMap).length === 0 && <div className="text-gray-700">No usage/bills available yet.</div>}
         {Object.entries(billsMap).map(
           ([month, data]: [string, { entries: BillEntry[]; total: number }]) => (
-            <div key={month} className="mb-4 rounded border bg-white p-3">
-              <div className="mb-2 font-semibold">{month}</div>
+            <div key={month} className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-4">
+              <div className="mb-3 text-lg font-semibold text-gray-900">{month}</div>
               <table className="w-full table-auto">
                 <thead>
-                  <tr>
-                    <th className="text-left">Token</th>
-                    <th className="text-left">Service</th>
-                    <th className="text-right">Usage (ms)</th>
-                    <th className="text-right">Cost</th>
+                  <tr className="border-b border-gray-300">
+                    <th className="pb-2 text-left font-semibold text-gray-900">Token</th>
+                    <th className="pb-2 text-left font-semibold text-gray-900">Service</th>
+                    <th className="pb-2 text-right font-semibold text-gray-900">Usage (ms)</th>
+                    <th className="pb-2 text-right font-semibold text-gray-900">Cost</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.entries.map((e: BillEntry, idx: number) => (
-                    <tr key={idx}>
-                      <td>{e.tokenName}</td>
-                      <td>{e.serviceName}</td>
-                      <td className="text-right">{e.totalMs}</td>
-                      <td className="text-right">${Number(e.cost).toFixed(2)}</td>
+                    <tr key={idx} className="border-b border-gray-200">
+                      <td className="py-2 text-gray-900">{e.tokenName}</td>
+                      <td className="py-2 text-gray-900">{e.serviceName}</td>
+                      <td className="py-2 text-right text-gray-900">{e.totalMs}</td>
+                      <td className="py-2 text-right text-gray-900">${Number(e.cost).toFixed(2)}</td>
                     </tr>
                   ))}
-                  <tr className="font-semibold">
-                    <td colSpan={3} className="text-right">
+                  <tr className="border-t-2 border-gray-400 font-semibold">
+                    <td colSpan={3} className="pt-2 text-right text-gray-900">
                       Total
                     </td>
-                    <td className="text-right">${Number(data.total).toFixed(2)}</td>
+                    <td className="pt-2 text-right text-gray-900">${Number(data.total).toFixed(2)}</td>
                   </tr>
                 </tbody>
               </table>

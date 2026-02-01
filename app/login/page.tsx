@@ -25,28 +25,28 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <form onSubmit={submit} className="w-full max-w-md rounded bg-white p-6 shadow-md">
-        <h1 className="mb-4 text-2xl">Sign in</h1>
-        {error && <div className="mb-2 text-red-600">{error}</div>}
-        <label className="mb-2 block">
-          Username
+    <div className="flex min-h-screen items-center justify-center bg-gray-100">
+      <form onSubmit={submit} className="w-full max-w-md rounded-lg bg-white p-8 shadow-lg">
+        <h1 className="mb-6 text-3xl font-bold text-gray-900">Sign in</h1>
+        {error && <div className="mb-4 rounded-md bg-red-50 p-3 text-sm font-medium text-red-800">{error}</div>}
+        <label className="mb-4 block">
+          <span className="mb-1 block text-sm font-medium text-gray-900">Username</span>
           <input
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="mt-1 block w-full border p-2"
+            className="mt-1 block w-full rounded-md border border-gray-300 p-3 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
           />
         </label>
-        <label className="mb-4 block">
-          Password
+        <label className="mb-6 block">
+          <span className="mb-1 block text-sm font-medium text-gray-900">Password</span>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 block w-full border p-2"
+            className="mt-1 block w-full rounded-md border border-gray-300 p-3 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
           />
         </label>
-        <button className="rounded bg-blue-600 px-4 py-2 text-white">Sign in</button>
+        <button className="w-full rounded-md bg-blue-600 px-4 py-3 font-medium text-white hover:bg-blue-700">Sign in</button>
       </form>
     </div>
   );

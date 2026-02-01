@@ -1,5 +1,7 @@
 import Database from "better-sqlite3";
+import Link from "next/link";
 import { requireUser } from "../../lib/auth";
+import { CreateWorkspaceForm } from "./client-components";
 
 type Workspace = { id: number; title: string; description: string | null };
 
@@ -14,16 +16,29 @@ export default async function WorkspacesPage() {
     .all(user.id) as Workspace[];
 
   return (
-    <div className="p-6">
-      <h1 className="mb-4 text-2xl">Workspaces for {user.username}</h1>
-      <ul>
-        {rows.map((w) => (
-          <li key={w.id} className="mb-3 rounded border bg-white p-3">
-            <div className="text-lg font-semibold">{w.title}</div>
-            <div className="text-sm text-gray-600">{w.description}</div>
-          </li>
-        ))}
-      </ul>
+    <div className="min-h-screen bg-gray-50 p-6">
+      <h1 className="mb-6 text-3xl font-bold text-gray-900">Workspaces for {user.username}</h1>
+
+      <CreateWorkspaceForm />
+
+      <div className="mt-6">
+        <h2 className="mb-4 text-xl font-semibold text-gray-900">Your Workspaces</h2>
+        {rows.length === 0 && (
+          <div className="text-gray-700">No workspaces yet. Create one above!</div>
+        )}
+        <ul>
+          {rows.map((w) => (
+            <li key={w.id} className="mb-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md">
+              <Link href={`/workspaces/${w.id}`}>
+                <div className="text-lg font-semibold text-blue-700 hover:text-blue-800 hover:underline">
+                  {w.title}
+                </div>
+                <div className="mt-1 text-sm text-gray-700">{w.description || "No description"}</div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
